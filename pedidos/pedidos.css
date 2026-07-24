@@ -1,0 +1,270 @@
+/* =========================================================
+   PEDIDOS — "Rastreio de encomenda"
+   Cada pedido é um waybill (guia de remessa) com tarja de
+   código de barras e uma linha do tempo de rastreio, no
+   mesmo espírito das páginas de tracking Shopee/Correios.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg: #0a0d13;
+  --panel: #10141c;
+  --panel-2: #161b24;
+  --border: #232a35;
+  --border-soft: #1a202a;
+
+  --ink: #eef1f6;
+  --ink-dim: #97a1af;
+  --ink-mute: #5d6673;
+
+  --brand: #ff7a1a;
+  --brand-soft: rgba(255, 122, 26, 0.14);
+
+  --good: #22c55e;
+  --warning: #fbbf24;
+  --critical: #f0464a;
+
+  --font-display: "Big Shoulders Display", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---------- Navbar ---------- */
+.ops-navbar { background: rgba(10, 13, 19, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.ops-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink);
+  display: flex; align-items: baseline; gap: 8px;
+}
+.ops-brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--brand); box-shadow: 0 0 8px var(--brand);
+  display: inline-block; margin-right: 2px;
+}
+.ops-brand small {
+  font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-mute);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+.ops-nav .nav-link {
+  font-family: var(--font-body); font-weight: 600; font-size: 0.88rem;
+  color: var(--ink-dim) !important; padding: 0.6rem 0.9rem !important;
+  border-bottom: 2px solid transparent;
+}
+.ops-nav .nav-link:hover { color: var(--ink) !important; }
+.ops-nav .nav-link.active { color: var(--ink) !important; border-bottom-color: var(--brand); }
+.navbar-toggler { border-color: var(--border) !important; }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Layout ---------- */
+.ops-main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.section-head .idx { font-family: var(--font-mono); color: var(--brand); font-size: 0.8rem; }
+.section-head h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
+  text-transform: uppercase; letter-spacing: 0.01em; margin: 0;
+}
+.page-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3rem); text-transform: uppercase;
+  line-height: 1.02; margin: 0 0 6px;
+}
+.page-lead { color: var(--ink-dim); max-width: 62ch; font-size: 0.98rem; }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+
+/* ---------- Alertas ---------- */
+.demo-alerts { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.demo-alerts .btn { font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; border-radius: 7px; padding: 8px 16px; }
+
+/* ---------- Formulário ---------- */
+.field-label {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px; display: block;
+}
+.form-control, .form-select {
+  background: var(--panel-2) !important; border: 1px solid var(--border) !important;
+  color: var(--ink) !important; border-radius: 7px !important; font-family: var(--font-body);
+}
+.form-control::placeholder { color: var(--ink-mute); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand) !important; box-shadow: 0 0 0 0.2rem var(--brand-soft) !important;
+}
+.field-hint { font-size: 0.78rem; color: var(--ink-mute); margin-top: 5px; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #17110b; font-weight: 700; }
+.btn-brand:hover { background: #ff8a38; border-color: #ff8a38; color: #17110b; }
+.btn-outline-line { background: transparent; border: 1px solid var(--border); color: var(--ink-dim); }
+.btn-outline-line:hover { border-color: var(--ink-dim); color: var(--ink); }
+
+table.items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+table.items th {
+  text-align: left; padding: 8px 10px; font-family: var(--font-mono);
+  font-size: 0.68rem; color: var(--ink-mute); text-transform: uppercase;
+  letter-spacing: 0.05em; border-bottom: 1px solid var(--border);
+}
+table.items td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); }
+table.items td.num { font-family: var(--font-mono); text-align: right; }
+
+.toolbar .form-control, .toolbar .form-select { max-width: 240px; }
+
+/* ---------- Waybill ---------- */
+.waybill-list { display: flex; flex-direction: column; gap: 20px; }
+
+.waybill {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.waybill .strip {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink-mute) 0 2px,
+    transparent 2px 4px,
+    var(--ink-mute) 4px 5px,
+    transparent 5px 8px,
+    var(--ink-mute) 8px 11px,
+    transparent 11px 15px,
+    var(--ink-mute) 15px 16px,
+    transparent 16px 20px
+  );
+  opacity: 0.5;
+}
+
+.waybill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px 6px;
+}
+
+.waybill-head .code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+}
+
+.waybill-head .customer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.waybill-head .date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.waybill-head .total {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--brand);
+  text-align: right;
+}
+
+.waybill-body {
+  padding: 6px 20px 18px;
+}
+
+/* ---------- Tracking timeline ---------- */
+.tracking {
+  display: flex;
+  align-items: center;
+  margin: 18px 0 6px;
+}
+
+.tracking .step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.tracking .step .node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--border-soft);
+  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.tracking .step .lbl {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+}
+
+.tracking .step::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.tracking .step:first-child::before { display: none; }
+
+.tracking .step.-done .node { background: var(--good); border-color: var(--good); }
+.tracking .step.-done .lbl { color: var(--good); }
+.tracking .step.-done::before { background: var(--good); }
+
+.tracking .step.-current .node {
+  background: var(--warning);
+  border-color: var(--warning);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
+}
+.tracking .step.-current .lbl { color: var(--warning); }
+
+.tracking .step.-halted .node { background: var(--critical); border-color: var(--critical); }
+.tracking .step.-halted .lbl { color: var(--critical); }
+.tracking .step.-halted::before { background: var(--critical); }
+.tracking.-cancelled .step:not(.-halted):not(:first-child) .node { background: var(--border); }
+
+.waybill-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.waybill-actions .btn { font-size: 0.78rem; padding: 5px 12px; border-radius: 5px; }
+
+footer.ops-footer {
+  text-align: center; color: var(--ink-mute); font-family: var(--font-mono);
+  font-size: 0.72rem; padding: 30px; text-transform: uppercase;
+  letter-spacing: 0.05em; border-top: 1px solid var(--border);
+}

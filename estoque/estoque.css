@@ -1,0 +1,231 @@
+/* =========================================================
+   ESTOQUE — "Medidor de rack"
+   Cada produto vira uma prateleira com um medidor de nível
+   (como um indicador de combustível), com as zonas 0 / 1-10 /
+   >10 desenhadas no próprio medidor — a regra de derivação
+   fica visível, não só o resultado.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg: #0a0d13;
+  --panel: #10141c;
+  --panel-2: #161b24;
+  --border: #232a35;
+  --border-soft: #1a202a;
+
+  --ink: #eef1f6;
+  --ink-dim: #97a1af;
+  --ink-mute: #5d6673;
+
+  --brand: #ff7a1a;
+  --brand-soft: rgba(255, 122, 26, 0.14);
+
+  --good: #22c55e;
+  --warning: #fbbf24;
+  --critical: #f0464a;
+
+  --font-display: "Big Shoulders Display", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---------- Navbar ---------- */
+.ops-navbar { background: rgba(10, 13, 19, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.ops-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink);
+  display: flex; align-items: baseline; gap: 8px;
+}
+.ops-brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--brand); box-shadow: 0 0 8px var(--brand);
+  display: inline-block; margin-right: 2px;
+}
+.ops-brand small {
+  font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-mute);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+.ops-nav .nav-link {
+  font-family: var(--font-body); font-weight: 600; font-size: 0.88rem;
+  color: var(--ink-dim) !important; padding: 0.6rem 0.9rem !important;
+  border-bottom: 2px solid transparent;
+}
+.ops-nav .nav-link:hover { color: var(--ink) !important; }
+.ops-nav .nav-link.active { color: var(--ink) !important; border-bottom-color: var(--brand); }
+.navbar-toggler { border-color: var(--border) !important; }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Layout ---------- */
+.ops-main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.section-head .idx { font-family: var(--font-mono); color: var(--brand); font-size: 0.8rem; }
+.section-head h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
+  text-transform: uppercase; letter-spacing: 0.01em; margin: 0;
+}
+.page-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3rem); text-transform: uppercase;
+  line-height: 1.02; margin: 0 0 6px;
+}
+.page-lead { color: var(--ink-dim); max-width: 62ch; font-size: 0.98rem; }
+
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+
+/* ---------- Alertas ---------- */
+.demo-alerts { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.demo-alerts .btn { font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; border-radius: 7px; padding: 8px 16px; }
+
+/* ---------- Formulário ---------- */
+.field-label {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px; display: block;
+}
+.form-control, .form-select {
+  background: var(--panel-2) !important; border: 1px solid var(--border) !important;
+  color: var(--ink) !important; border-radius: 7px !important; font-family: var(--font-body);
+}
+.form-control::placeholder { color: var(--ink-mute); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand) !important; box-shadow: 0 0 0 0.2rem var(--brand-soft) !important;
+}
+.field-hint { font-size: 0.78rem; color: var(--ink-mute); margin-top: 5px; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #17110b; font-weight: 700; }
+.btn-brand:hover { background: #ff8a38; border-color: #ff8a38; color: #17110b; }
+.btn-outline-line { background: transparent; border: 1px solid var(--border); color: var(--ink-dim); }
+.btn-outline-line:hover { border-color: var(--ink-dim); color: var(--ink); }
+
+.toolbar .form-control, .toolbar .form-select { max-width: 240px; }
+
+/* ---------- Escala de referência ---------- */
+.scale-legend {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+  margin-bottom: 20px;
+}
+.scale-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.sw-good { background: var(--good); }
+.sw-warning { background: var(--warning); }
+.sw-critical { background: var(--critical); }
+
+/* ---------- Prateleira / medidor de nível ---------- */
+.shelf-list { display: flex; flex-direction: column; gap: 18px; }
+
+.shelf {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.shelf .info .name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+
+.shelf .info .updated {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+
+.gauge {
+  position: relative;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gauge .zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  opacity: 0.28;
+}
+
+.gauge .zone.z-critical { left: 0; width: 2%; background: var(--critical); }
+.gauge .zone.z-warning { left: 2%; width: 25.5%; background: var(--warning); }
+.gauge .zone.z-good { left: 27.5%; right: 0; background: var(--good); }
+
+.gauge .fill {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.gauge .fill.-good { background: var(--good); }
+.gauge .fill.-warning { background: var(--warning); }
+.gauge .fill.-critical { background: var(--critical); }
+
+.gauge .marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+}
+
+.gauge .qty-label {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: 0 0 4px rgba(0,0,0,.6);
+}
+
+.gauge-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-mute);
+  margin-top: 4px;
+}
+
+.shelf .actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.shelf .actions .btn { font-size: 0.76rem; padding: 4px 12px; border-radius: 5px; }
+
+footer.ops-footer {
+  text-align: center; color: var(--ink-mute); font-family: var(--font-mono);
+  font-size: 0.72rem; padding: 30px; text-transform: uppercase;
+  letter-spacing: 0.05em; border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .shelf { grid-template-columns: 1fr; }
+  .shelf .actions { flex-direction: row; align-items: center; }
+}

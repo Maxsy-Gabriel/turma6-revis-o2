@@ -1,0 +1,313 @@
+/* =========================================================
+   PRODUTOS — "Etiquetas de carga"
+   Catálogo tratado como etiquetas de pallet/bagagem: notch
+   perfurado, tarja tipo código de barras e carimbo de status.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg: #0a0d13;
+  --panel: #10141c;
+  --panel-2: #161b24;
+  --border: #232a35;
+  --border-soft: #1a202a;
+
+  --ink: #eef1f6;
+  --ink-dim: #97a1af;
+  --ink-mute: #5d6673;
+
+  --brand: #ff7a1a;
+  --brand-soft: rgba(255, 122, 26, 0.14);
+
+  --good: #22c55e;
+  --warning: #fbbf24;
+  --critical: #f0464a;
+
+  --font-display: "Big Shoulders Display", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---------- Navbar (mesma identidade em todas as páginas) ---------- */
+.ops-navbar {
+  background: rgba(10, 13, 19, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.ops-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ops-brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--brand); box-shadow: 0 0 8px var(--brand);
+  display: inline-block; margin-right: 2px;
+}
+
+.ops-brand small {
+  font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-mute);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+.ops-nav .nav-link {
+  font-family: var(--font-body); font-weight: 600; font-size: 0.88rem;
+  color: var(--ink-dim) !important; padding: 0.6rem 0.9rem !important;
+  border-bottom: 2px solid transparent;
+}
+.ops-nav .nav-link:hover { color: var(--ink) !important; }
+.ops-nav .nav-link.active { color: var(--ink) !important; border-bottom-color: var(--brand); }
+.navbar-toggler { border-color: var(--border) !important; }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Layout ---------- */
+.ops-main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.section-head .idx { font-family: var(--font-mono); color: var(--brand); font-size: 0.8rem; }
+.section-head h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.3rem;
+  text-transform: uppercase; letter-spacing: 0.01em; margin: 0;
+}
+
+.page-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3rem); text-transform: uppercase;
+  line-height: 1.02; margin: 0 0 6px;
+}
+.page-lead { color: var(--ink-dim); max-width: 62ch; font-size: 0.98rem; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+/* ---------- Alertas (SweetAlert) ---------- */
+.demo-alerts { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.demo-alerts .btn {
+  font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
+  border-radius: 7px; padding: 8px 16px;
+}
+
+/* ---------- Formulário / console ---------- */
+.field-label {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px; display: block;
+}
+
+.form-control, .form-select {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--ink) !important;
+  border-radius: 7px !important;
+  font-family: var(--font-body);
+}
+.form-control::placeholder { color: var(--ink-mute); }
+.form-control:disabled { color: var(--ink-mute) !important; opacity: 1; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 0.2rem var(--brand-soft) !important;
+}
+
+.field-hint { font-size: 0.78rem; color: var(--ink-mute); margin-top: 5px; }
+
+.btn-brand {
+  background: var(--brand); border-color: var(--brand); color: #17110b;
+  font-weight: 700;
+}
+.btn-brand:hover { background: #ff8a38; border-color: #ff8a38; color: #17110b; }
+
+.btn-outline-line {
+  background: transparent; border: 1px solid var(--border); color: var(--ink-dim);
+}
+.btn-outline-line:hover { border-color: var(--ink-dim); color: var(--ink); }
+
+/* ---------- Toolbar ---------- */
+.toolbar .form-control, .toolbar .form-select { max-width: 240px; }
+
+/* ---------- Grade de etiquetas de carga ---------- */
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.cargo-tag {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 18px 16px;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.cargo-tag:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-soft);
+}
+
+/* furo de pendurar a etiqueta */
+.cargo-tag::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.cargo-tag .barcode {
+  height: 20px;
+  margin-bottom: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink-mute) 0 2px,
+    transparent 2px 4px,
+    var(--ink-mute) 4px 5px,
+    transparent 5px 9px,
+    var(--ink-mute) 9px 12px,
+    transparent 12px 14px
+  );
+  opacity: 0.55;
+}
+
+.cargo-tag .sku {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+}
+
+.cargo-tag .name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 4px 0 2px;
+  line-height: 1.1;
+}
+
+.cargo-tag .cat {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+}
+
+.cargo-tag .price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--brand);
+}
+
+.tag-divider {
+  border-top: 1px dashed var(--border);
+  margin: 12px 0;
+}
+
+/* ---------- Carimbo de status ---------- */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border: 2px solid;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+}
+
+.stamp.-good { color: var(--good); border-color: var(--good); }
+.stamp.-warning { color: var(--warning); border-color: var(--warning); }
+.stamp.-critical { color: var(--critical); border-color: var(--critical); }
+
+.tag-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tag-actions .btn {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+/* ---------- Accordion (view em tabela) ---------- */
+.accordion-item {
+  background: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+}
+.accordion-button {
+  background: var(--panel) !important;
+  color: var(--ink-dim) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.accordion-button::after { filter: invert(1); }
+.accordion-button:focus { box-shadow: none !important; }
+.accordion-body { padding: 0 !important; }
+
+table.manifest {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+table.manifest th {
+  text-align: left;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+table.manifest td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+table.manifest td.num { font-family: var(--font-mono); text-align: right; }
+
+footer.ops-footer {
+  text-align: center;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+}

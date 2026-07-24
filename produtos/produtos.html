@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos — Depósito Central</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="produtos.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg ops-navbar sticky-top">
+  <div class="container-fluid ops-main py-2">
+    <a class="ops-brand" href="../dashboard/dashboard.html"><span class="dot"></span>Depósito Central<small>&nbsp;// Ops</small></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav ops-nav">
+        <li class="nav-item"><a class="nav-link" href="../dashboard/dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link active" href="produtos.html">Produtos</a></li>
+        <li class="nav-item"><a class="nav-link" href="../estoque/estoque.html">Estoque</a></li>
+        <li class="nav-item"><a class="nav-link" href="../pedidos/pedidos.html">Pedidos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="ops-main">
+
+  <header class="mb-4">
+    <h1 class="page-title">Catálogo de produtos</h1>
+    <p class="page-lead">Gerencie o catálogo de produtos. O carimbo de disponibilidade é calculado automaticamente a partir do estoque e não pode ser alterado manualmente por aqui.</p>
+  </header>
+
+  <div class="demo-alerts">
+    <button class="btn btn-brand" onclick="Swal.fire({icon:'success', title:'Produto salvo!', text:'As alterações foram gravadas com sucesso.', background:'#10141c', color:'#eef1f6', confirmButtonColor:'#ff7a1a'})">
+      <i class="bi bi-check-circle"></i> Simular sucesso
+    </button>
+    <button class="btn btn-outline-line" onclick="Swal.fire({icon:'error', title:'Não foi possível excluir', text:'Verifique se o produto possui pedidos vinculados.', background:'#10141c', color:'#eef1f6', confirmButtonColor:'#f0464a'})">
+      <i class="bi bi-x-circle"></i> Simular erro
+    </button>
+  </div>
+
+  <section class="panel mb-5">
+    <div class="section-head"><span class="idx">01</span><h2>Novo / editar produto</h2></div>
+    <form class="row g-3">
+      <div class="col-md-4">
+        <label class="field-label" for="nome">Nome</label>
+        <input type="text" class="form-control" id="nome" placeholder="Ex: Teclado Mecânico RGB" required>
+      </div>
+      <div class="col-md-3">
+        <label class="field-label" for="categoria">Categoria</label>
+        <select class="form-select" id="categoria" required>
+          <option value="">Selecione...</option>
+          <option>Periféricos</option>
+          <option>Monitores</option>
+          <option>Áudio</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="field-label" for="preco">Preço (R$)</label>
+        <input type="number" class="form-control" id="preco" step="0.01" min="0" placeholder="0,00" required>
+      </div>
+      <div class="col-md-3">
+        <label class="field-label" for="status">Disponibilidade</label>
+        <input type="text" class="form-control" id="status" value="Disponível" disabled>
+        <div class="field-hint">Calculada a partir do estoque — não pode ser editada aqui.</div>
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-end mt-4">
+        <button type="reset" class="btn btn-outline-line">Cancelar</button>
+        <button type="submit" class="btn btn-brand">Salvar produto</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="idx">02</span><h2>Rack de produtos</h2></div>
+
+    <div class="toolbar d-flex gap-2 flex-wrap mb-4">
+      <input type="search" class="form-control" placeholder="Buscar por nome...">
+      <select class="form-select">
+        <option value="">Todas as categorias</option>
+        <option>Periféricos</option>
+        <option>Monitores</option>
+        <option>Áudio</option>
+      </select>
+      <select class="form-select">
+        <option value="">Todos os status</option>
+        <option>Disponível</option>
+        <option>Estoque baixo</option>
+        <option>Indisponível</option>
+      </select>
+    </div>
+
+    <div class="tag-grid mb-4">
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · K3F7A9</div>
+        <div class="name">Teclado Mecânico RGB</div>
+        <div class="cat">Periféricos</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 259,90</span>
+          <span class="stamp -good">Disponível</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · P2X8M1</div>
+        <div class="name">Mouse Sem Fio</div>
+        <div class="cat">Periféricos</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 89,90</span>
+          <span class="stamp -warning">Estoque baixo</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · Q9V4T6</div>
+        <div class="name">Monitor 24' Full HD</div>
+        <div class="cat">Monitores</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 749,00</span>
+          <span class="stamp -critical">Indisponível</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · Z5N2W8</div>
+        <div class="name">Headset Gamer</div>
+        <div class="cat">Áudio</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 199,90</span>
+          <span class="stamp -good">Disponível</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · W7C1N4</div>
+        <div class="name">Cadeira Gamer Ergonômica</div>
+        <div class="cat">Móveis</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 899,90</span>
+          <span class="stamp -good">Disponível</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+
+      <article class="cargo-tag">
+        <div class="barcode"></div>
+        <div class="sku">SKU · Y4M8B2</div>
+        <div class="name">Webcam Full HD</div>
+        <div class="cat">Periféricos</div>
+        <div class="tag-divider"></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="price">R$ 149,90</span>
+          <span class="stamp -warning">Estoque baixo</span>
+        </div>
+        <div class="tag-actions">
+          <button class="btn btn-outline-line btn-sm">Editar</button>
+          <button class="btn btn-outline-line btn-sm">Excluir</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="accordion" id="viewTable">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tableView">
+            <i class="bi bi-table me-2"></i>&nbsp;Ver como tabela
+          </button>
+        </h2>
+        <div id="tableView" class="accordion-collapse collapse" data-bs-parent="#viewTable">
+          <div class="accordion-body">
+            <table class="manifest">
+              <thead><tr><th>SKU</th><th>Nome</th><th>Categoria</th><th class="num">Preço</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>K3F7A9</td><td>Teclado Mecânico RGB</td><td>Periféricos</td><td class="num">R$ 259,90</td><td>Disponível</td></tr>
+                <tr><td>P2X8M1</td><td>Mouse Sem Fio</td><td>Periféricos</td><td class="num">R$ 89,90</td><td>Estoque baixo</td></tr>
+                <tr><td>Q9V4T6</td><td>Monitor 24' Full HD</td><td>Monitores</td><td class="num">R$ 749,00</td><td>Indisponível</td></tr>
+                <tr><td>Z5N2W8</td><td>Headset Gamer</td><td>Áudio</td><td class="num">R$ 199,90</td><td>Disponível</td></tr>
+                <tr><td>W7C1N4</td><td>Cadeira Gamer Ergonômica</td><td>Móveis</td><td class="num">R$ 899,90</td><td>Disponível</td></tr>
+                <tr><td>Y4M8B2</td><td>Webcam Full HD</td><td>Periféricos</td><td class="num">R$ 149,90</td><td>Estoque baixo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="field-hint mt-3">O carimbo de disponibilidade é atualizado automaticamente sempre que o estoque do produto muda, seja por um ajuste manual ou por um novo pedido.</p>
+  </section>
+
+</main>
+
+<footer class="ops-footer">Depósito Central — os dados são atualizados sempre que a página é aberta</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>
