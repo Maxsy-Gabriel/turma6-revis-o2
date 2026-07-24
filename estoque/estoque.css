@@ -88,8 +88,19 @@ a { color: inherit; }
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
 
 /* ---------- Alertas ---------- */
-.demo-alerts { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
-.demo-alerts .btn { font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; border-radius: 7px; padding: 8px 16px; }
+.conn-alert {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(251, 191, 36, 0.1); border: 1px solid var(--warning);
+  color: var(--ink); padding: 12px 16px; border-radius: 8px;
+  font-size: 0.88rem; margin-bottom: 24px;
+}
+.conn-alert i { color: var(--warning); font-size: 1.1rem; }
+
+.invalid-feedback { display: none; font-size: 0.78rem; color: var(--critical); margin-top: 4px; }
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid { border-color: var(--critical) !important; }
+.was-validated .form-control:invalid ~ .invalid-feedback,
+.was-validated .form-select:invalid ~ .invalid-feedback { display: block; }
 
 /* ---------- Formulário ---------- */
 .field-label {

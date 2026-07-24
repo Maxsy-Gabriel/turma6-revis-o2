@@ -4,58 +4,69 @@
       "id": "k3f7a9",
       "nome": "Teclado Mecânico RGB",
       "categoria": "Periféricos",
-      "preco": 259.90,
-      "status": "Disponível"
+      "preco": 259.9
     },
     {
       "id": "p2x8m1",
       "nome": "Mouse Sem Fio",
       "categoria": "Periféricos",
-      "preco": 89.90,
-      "status": "Estoque baixo"
+      "preco": 89.9
     },
     {
       "id": "q9v4t6",
       "nome": "Monitor 24' Full HD",
       "categoria": "Monitores",
-      "preco": 749.00,
-      "status": "Indisponível"
+      "preco": 749
     },
     {
       "id": "z5n2w8",
       "nome": "Headset Gamer",
       "categoria": "Áudio",
-      "preco": 199.90,
-      "status": "Disponível"
+      "preco": 199.9
     },
     {
       "id": "w7c1n4",
       "nome": "Cadeira Gamer Ergonômica",
       "categoria": "Móveis",
-      "preco": 899.90,
-      "status": "Disponível"
+      "preco": 899.9
     },
     {
       "id": "y4m8b2",
       "nome": "Webcam Full HD",
       "categoria": "Periféricos",
-      "preco": 149.90,
-      "status": "Estoque baixo"
+      "preco": 149.9
+    },
+    {
+      "nome": "teste1",
+      "categoria": "Monitores",
+      "preco": 1122222112,
+      "id": "XpeQIh4WvgM"
+    },
+    {
+      "nome": "testeFDAF",
+      "categoria": "Áudio",
+      "preco": 11.1,
+      "id": "pVkNWj1Uc0s"
+    },
+    {
+      "nome": "teste1",
+      "categoria": "Áudio",
+      "preco": 10.3,
+      "id": "A0D9zHR1mDw"
     }
   ],
-
   "estoque": [
     {
       "id": "e1r6y3",
       "produtoId": "k3f7a9",
-      "quantidade": 35,
-      "atualizadoEm": "2026-07-20T10:15:00Z"
+      "quantidade": 34,
+      "atualizadoEm": "2026-07-24T19:38:17.587Z"
     },
     {
       "id": "e2h9j0",
       "produtoId": "p2x8m1",
-      "quantidade": 4,
-      "atualizadoEm": "2026-07-21T09:30:00Z"
+      "quantidade": 21,
+      "atualizadoEm": "2026-07-24T19:38:17.593Z"
     },
     {
       "id": "e3b5l7",
@@ -82,17 +93,24 @@
       "atualizadoEm": "2026-07-23T15:50:00Z"
     }
   ],
-
   "pedidos": [
     {
       "id": "o1c4g9",
       "cliente": "João Silva",
       "data": "2026-07-22T16:20:00Z",
       "itens": [
-        { "produtoId": "k3f7a9", "quantidade": 2, "precoUnitario": 259.90 },
-        { "produtoId": "z5n2w8", "quantidade": 1, "precoUnitario": 199.90 }
+        {
+          "produtoId": "k3f7a9",
+          "quantidade": 2,
+          "precoUnitario": 259.9
+        },
+        {
+          "produtoId": "z5n2w8",
+          "quantidade": 1,
+          "precoUnitario": 199.9
+        }
       ],
-      "total": 719.70,
+      "total": 719.7,
       "status": "Concluído"
     },
     {
@@ -100,9 +118,13 @@
       "cliente": "Maria Souza",
       "data": "2026-07-23T09:05:00Z",
       "itens": [
-        { "produtoId": "p2x8m1", "quantidade": 6, "precoUnitario": 89.90 }
+        {
+          "produtoId": "p2x8m1",
+          "quantidade": 6,
+          "precoUnitario": 89.9
+        }
       ],
-      "total": 539.40,
+      "total": 539.4,
       "status": "Pendente"
     },
     {
@@ -110,9 +132,13 @@
       "cliente": "Carlos Pereira",
       "data": "2026-07-23T11:40:00Z",
       "itens": [
-        { "produtoId": "q9v4t6", "quantidade": 3, "precoUnitario": 749.00 }
+        {
+          "produtoId": "q9v4t6",
+          "quantidade": 3,
+          "precoUnitario": 749
+        }
       ],
-      "total": 2247.00,
+      "total": 2247,
       "status": "Cancelado - sem estoque"
     },
     {
@@ -120,10 +146,34 @@
       "cliente": "Ana Lima",
       "data": "2026-07-24T10:00:00Z",
       "itens": [
-        { "produtoId": "w7c1n4", "quantidade": 1, "precoUnitario": 899.90 }
+        {
+          "produtoId": "w7c1n4",
+          "quantidade": 1,
+          "precoUnitario": 899.9
+        }
       ],
-      "total": 899.90,
+      "total": 899.9,
       "status": "Concluído"
+    },
+    {
+      "cliente": "TESTE",
+      "data": "2026-07-24T12:00:00.000Z",
+      "itens": [
+        {
+          "produtoId": "k3f7a9",
+          "quantidade": 1,
+          "precoUnitario": 259.9
+        },
+        {
+          "produtoId": "p2x8m1",
+          "quantidade": 1,
+          "precoUnitario": 89.9
+        }
+      ],
+      "total": 349.79999999999995,
+      "status": "Concluído",
+      "id": "MJanMJ3in2Y"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -34,34 +34,29 @@
     <p class="page-lead">Controle os níveis de estoque de cada produto. Ao atualizar a quantidade, a disponibilidade do produto muda automaticamente — as faixas coloridas no medidor mostram exatamente quando isso acontece.</p>
   </header>
 
-  <div class="demo-alerts">
-    <button class="btn btn-brand" onclick="Swal.fire({icon:'success', title:'Estoque atualizado!', text:'Status do produto recalculado.', background:'#10141c', color:'#eef1f6', confirmButtonColor:'#ff7a1a'})">
-      <i class="bi bi-check-circle"></i> Simular sucesso
-    </button>
+  <div id="avisoConexao" class="conn-alert" hidden>
+    <i class="bi bi-wifi-off"></i>
+    <span>Não conseguimos falar com o servidor agora. Mostrando os últimos dados salvos — tente recarregar a página em instantes.</span>
   </div>
 
   <section class="panel mb-5">
-    <div class="section-head"><span class="idx">01</span><h2>Novo / editar registro</h2></div>
-    <form class="row g-3">
+    <div class="section-head"><span class="idx">01</span><h2>Atualizar estoque</h2></div>
+    <form id="formEstoque" class="row g-3 needs-validation" novalidate>
       <div class="col-md-5">
         <label class="field-label" for="produto">Produto</label>
         <select class="form-select" id="produto" required>
           <option value="">Selecione...</option>
-          <option>Teclado Mecânico RGB</option>
-          <option>Mouse Sem Fio</option>
-          <option>Monitor 24' Full HD</option>
-          <option>Headset Gamer</option>
-          <option>Cadeira Gamer Ergonômica</option>
-          <option>Webcam Full HD</option>
         </select>
+        <div class="invalid-feedback">Selecione um produto.</div>
       </div>
       <div class="col-md-3">
         <label class="field-label" for="quantidade">Quantidade</label>
         <input type="number" class="form-control" id="quantidade" min="0" step="1" placeholder="0" required>
         <div class="field-hint">&gt;10 disponível · 1-10 baixo · 0 indisponível</div>
+        <div class="invalid-feedback">Informe uma quantidade (0 ou mais).</div>
       </div>
       <div class="col-12 d-flex gap-2 justify-content-end mt-4">
-        <button type="reset" class="btn btn-outline-line">Cancelar</button>
+        <button type="reset" class="btn btn-outline-line" id="btnLimparForm">Limpar</button>
         <button type="submit" class="btn btn-brand">Salvar estoque</button>
       </div>
     </form>
@@ -71,8 +66,8 @@
     <div class="section-head"><span class="idx">02</span><h2>Racks de armazenagem</h2></div>
 
     <div class="toolbar d-flex gap-2 flex-wrap mb-3">
-      <input type="search" class="form-control" placeholder="Buscar por produto...">
-      <select class="form-select">
+      <input type="search" class="form-control" id="buscaNome" placeholder="Buscar por produto...">
+      <select class="form-select" id="filtroStatus">
         <option value="">Todos os status</option>
         <option>Disponível</option>
         <option>Estoque baixo</option>
@@ -86,133 +81,11 @@
       <span><span class="sw sw-good"></span>&gt;10 — Disponível</span>
     </div>
 
-    <div class="shelf-list">
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Teclado Mecânico RGB</div>
-          <div class="updated">Atualizado 20/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -good" style="width: 87.5%;"></span>
-            <span class="qty-label">35 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Mouse Sem Fio</div>
-          <div class="updated">Atualizado 21/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -warning" style="width: 10%;"></span>
-            <span class="qty-label">4 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Monitor 24' Full HD</div>
-          <div class="updated">Atualizado 22/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -critical" style="width: 2%;"></span>
-            <span class="qty-label">0 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Headset Gamer</div>
-          <div class="updated">Atualizado 19/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -good" style="width: 55%;"></span>
-            <span class="qty-label">22 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Cadeira Gamer Ergonômica</div>
-          <div class="updated">Atualizado 18/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -good" style="width: 45%;"></span>
-            <span class="qty-label">18 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="info">
-          <div class="name">Webcam Full HD</div>
-          <div class="updated">Atualizado 23/07/2026</div>
-        </div>
-        <div>
-          <div class="gauge">
-            <span class="zone z-critical"></span>
-            <span class="zone z-warning"></span>
-            <span class="zone z-good"></span>
-            <span class="fill -warning" style="width: 17.5%;"></span>
-            <span class="qty-label">7 un.</span>
-          </div>
-          <div class="gauge-ticks"><span>0</span><span>10</span><span>40+</span></div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-outline-line btn-sm">Editar</button>
-          <button class="btn btn-outline-line btn-sm">Excluir</button>
-        </div>
-      </div>
+    <div class="shelf-list" id="shelfList">
+      <p class="field-hint">Carregando estoque...</p>
     </div>
+
+    <p class="field-hint" id="estadoVazio" hidden>Nenhum produto encontrado com esses filtros.</p>
 
     <p class="field-hint mt-3">A disponibilidade mostrada em Produtos vem direto da quantidade registrada aqui — você não precisa (nem consegue) atualizá-la separadamente.</p>
   </section>
@@ -223,5 +96,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="estoque.js"></script>
 </body>
 </html>
